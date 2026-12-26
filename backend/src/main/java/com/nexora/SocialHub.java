@@ -21,7 +21,7 @@ public class SocialHub {
  private final JdbcTemplate db;
  public SocialHub(JdbcTemplate db){this.db=db;}
  @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
- return http.authorizeHttpRequests(a->a.anyRequest().authenticated()).httpBasic(withDefaults())
+ return http.authorizeHttpRequests(a->a.requestMatchers("/p/**").permitAll().anyRequest().authenticated()).httpBasic(withDefaults())
  .csrf(c->c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()).csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())).build();
  }
  @GetMapping("/csrf") public String csrf(org.springframework.security.web.csrf.CsrfToken token){return token.getToken();}
